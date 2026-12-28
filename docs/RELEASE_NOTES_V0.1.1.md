@@ -1,6 +1,6 @@
 # PocketForge Relay v0.1.1: Readable Logs
 
-No tag or GitHub release has been created.
+Published as Git tag `v0.1.1` on 2026-12-28 ([GitHub release](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1)).
 
 PocketForge Relay v0.1.1 is a small patch release that makes job logs easier
 to read on a phone. There are no protocol, configuration, or API changes, and

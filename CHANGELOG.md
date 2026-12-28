@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 - v0.1.1 published
+
+- Tag `v0.1.1` on `73ec039` and publish the [GitHub release](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1)
+  after GitHub Actions passed for that exact commit.
+- Re-download both source archives and confirm all 117 files match the tag.
+- Open starter issues #44, #45, and #46.
+
 ## 2026-12-28 - v0.1.1 candidate
 
 - Prepare the `0.1.1` patch: bump every displayed version and the service
@@ -192,6 +199,12 @@ once releases are published.
 
 ## [Unreleased]
 
+Nothing yet.
+
+No Git tag or GitHub release is represented by this `Unreleased` section.
+
+## [0.1.1] - 2026-12-28
+
 ### Fixed
 
 - Jobs that clone a tag no longer log Git's detached-HEAD advice.
@@ -200,8 +213,6 @@ once releases are published.
 ### Changed
 
 - The service worker cache name follows the release version.
-
-No Git tag or GitHub release is represented by this `Unreleased` section.
 
 ## [0.1.0] - 2026-12-21
 
@@ -276,5 +287,6 @@ No Git tag or GitHub release is represented by this `Unreleased` section.
 - The process runner is not a hardened sandbox and is limited to trusted
   repositories and trusted networks.
 
-[Unreleased]: https://github.com/sheryloe/pocketforge-relay/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/sheryloe/pocketforge-relay/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1
 [0.1.0]: https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0
