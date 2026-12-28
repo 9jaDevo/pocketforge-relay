@@ -8,7 +8,8 @@ you can run. A maintainer confirms scope before implementation begins.
 
 #27 and #29 were opened on 2026-12-17 and assigned on 2026-12-21. #39 was
 opened on 2026-12-21 from a crash observed while attempting a real CMake
-build, and assigned on 2026-12-22. Each one adds or fixes a single rule in [`src/failure-parsers.mjs`](../src/failure-parsers.mjs) with
+build, and assigned on 2026-12-22. #44, #45, and #46 were opened on
+2026-12-28 and are unassigned. Parser tasks add or fix a single rule in [`src/failure-parsers.mjs`](../src/failure-parsers.mjs) with
 test cases in `test/failure-parsers.test.mjs`; their current results were
 observed by running the classifier on the example log lines in each issue.
 
@@ -17,6 +18,9 @@ observed by running the classifier on the example log lines in each issue.
 | [#27](https://github.com/sheryloe/pocketforge-relay/issues/27) | Add an `npm-missing-script` diagnostic | Failure-parser tests for both npm output forms |
 | [#29](https://github.com/sheryloe/pocketforge-relay/issues/29) | Add a `cmake-toolchain` diagnostic for missing compilers or generators | Failure-parser tests; `cmake-dependency` unchanged |
 | [#39](https://github.com/sheryloe/pocketforge-relay/issues/39) | Classify crashed CMake processes as `cmake-tool-crash` | Failure-parser tests; ordinary non-zero exits unchanged |
+| [#44](https://github.com/sheryloe/pocketforge-relay/issues/44) | Classify out-of-sync lockfiles as `npm-lockfile` | Failure-parser tests for both npm output forms |
+| [#45](https://github.com/sheryloe/pocketforge-relay/issues/45) | Classify unaccepted Android SDK licenses as `gradle-sdk-license` | Failure-parser tests with and without `FAILURE: Build failed` |
+| [#46](https://github.com/sheryloe/pocketforge-relay/issues/46) | Align log messages when the hour changes width | 390 x 844 review in EN/KO/JA; no console overflow |
 
 ## Completed starter tasks
 

@@ -103,6 +103,22 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## v0.1.1 publication on 2026-12-28
+
+- Tag target: `73ec039f08157f3d184aacba05f354a1078f891f` (PR #43 merge). Its
+  tree is identical to the tested PR head `a4e68ea`, and GitHub Actions run
+  [52222451819](https://github.com/sheryloe/pocketforge-relay/actions/runs/52222451819)
+  passed for that exact commit before tagging.
+- Annotated tag object: `bb62a701ebb20f80b407f82c0ce333d575f9f50d`
+- GitHub release: [https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1), not a draft and not a pre-release.
+- Re-downloaded source archives:
+  - `v0.1.1.tar.gz`, 2431172 bytes:
+    `f4a9dd26ada70b5da5b643b158ce067b2c1c77c0b106872618069cd8a7f5ba79`
+  - `v0.1.1.zip`, 2491287 bytes:
+    `cd19d09ad1b1c9a32771869f1cd68a3f65c18f8c3448da50b6f9086ae2224854`
+- The extracted tarball and `git -c core.autocrlf=false archive v0.1.1` were
+  identical across all 117 files, and the zip held the same 117 files.
+
 ## v0.1.1 candidate self-pilot on 2026-12-28
 
 A relay running the `0.1.1` candidate `49b769eb09848127d80474932661e27ca6d3552b`
@@ -123,7 +139,7 @@ on Windows with Node.js cloned that same commit from the public GitHub branch
 - Job history written before the version bump: PASS. Two older jobs were
   listed and restored, and all four of their artifacts matched their digests.
 - PWA and `/api/health` report `0.1.1`: PASS
-- Tag and GitHub release: not created
+- Tag and GitHub release: not created at the time of this run
 
 ## Log timestamp review on 2026-12-23
 
