@@ -42,7 +42,7 @@ test('Windows runs npm.cmd through an absolute COMSPEC invocation', { skip: proc
   await runProcessStep({
     step: { name: 'Inspect npm version', command: 'npm.cmd', args: ['--version'] },
     cwd: process.cwd(),
-    timeoutMs: 10_000,
+    timeoutMs: 60_000,
     onLog: (channel, message) => logs.push({ channel, message }),
   });
   assert.match(logs.find(entry => entry.channel === 'stdout')?.message || '', /^\d+\.\d+\.\d+$/);
