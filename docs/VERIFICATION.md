@@ -103,6 +103,22 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## Log timestamp review on 2026-12-23
+
+External PR #41 was checked out at `5fa4711` and served by a local relay on
+Windows. The review filled the visible console with rows in the app's own DOM
+structure, using 22:34:01 and 09:34:01 formatted for each locale and including
+a 400-character unbroken message.
+
+- `npm run check`, `npm run verify:release`, and 186 tests: PASS
+- 390 x 844 with the previous column rule: `FAIL`. Times wrapped onto two
+  lines in English and Korean, and stayed on one line in Japanese.
+- 390 x 844 with PR #41: PASS. Times stayed on one line in English, Korean,
+  and Japanese, in both the default monospace font and Consolas, with no
+  horizontal overflow in the console or page.
+- 1280 px wide with PR #41, default font: PASS in all three languages.
+- Physical phone browser: `NOT RUN`
+
 ## Real CMake build attempt on 2026-12-21
 
 A fresh clone of `main` at `637b2d35b981fbfd890e37b392c4581a1ac5a73d` ran the
