@@ -26,6 +26,14 @@ job data written by v0.1.0 stays compatible.
 Pull the new version and restart the relay. If the PWA is already open on your
 phone, reload it once.
 
+## Executed evidence
+
+- 187 automated tests, syntax checks, and the release-metadata contract: `PASS`
+- the candidate relay cloned its own GitHub branch and ran `npm ci` and all 187
+  tests through the `npm-test` preset: `PASS`
+- 390 x 844 log review in English, Korean, and Japanese: `PASS`
+- job history and artifacts written before this version stay readable: `PASS`
+
 ## Known limitations
 
 The v0.1.0 limitations still apply:

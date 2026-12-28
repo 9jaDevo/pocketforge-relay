@@ -103,6 +103,28 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## v0.1.1 candidate self-pilot on 2026-12-28
+
+A relay running the `0.1.1` candidate `49b769eb09848127d80474932661e27ca6d3552b`
+on Windows with Node.js cloned that same commit from the public GitHub branch
+`release/v0.1.1`. This is a self-pilot, not an independent external pilot.
+
+- `npm run check`, `npm run verify:release` (`v0.1.1` candidate), and 187 local
+  tests: PASS
+- `npm-test` preset, job `7b8aaf67-a147-4169-b62e-75f8e57d433c`: PASS. The
+  resolved commit matched, `npm ci` and 187 of 187 tests passed inside the job
+  workspace, and the log contained no detached-HEAD advice.
+- `npm-build` preset, job `d64ca092-aca6-4084-b5f1-09ed8060a68c`: failed as
+  expected, because this repository has no build script. The relay reported
+  `Missing script: "build"` in the log, exit code 1, and `npm-execution`.
+- `build-summary.json` re-download digests for both jobs: PASS
+  (`4e9e5bc08fe91a69460dfc8bc135da1a2eca769ec1d60bf8b23f7b1e25eff569` and
+  `3eb716aab7861e9a6a75eda444d955716ba57436d576d9d75b8a01c68a425849`)
+- Job history written before the version bump: PASS. Two older jobs were
+  listed and restored, and all four of their artifacts matched their digests.
+- PWA and `/api/health` report `0.1.1`: PASS
+- Tag and GitHub release: not created
+
 ## Log timestamp review on 2026-12-23
 
 External PR #41 was checked out at `5fa4711` and served by a local relay on
