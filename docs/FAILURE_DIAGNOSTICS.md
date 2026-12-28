@@ -16,6 +16,10 @@ returns fixed strings. It does not copy a matched line, path, token, package
 name, or repository content into the diagnostic. Unknown output becomes a
 tool-specific `*-unknown` execution failure.
 
+When `npm ci` reports that the lockfile is out of sync with `package.json`,
+the relay returns `npm-lockfile` in the `configuration` category. An `npm error code EUSAGE`
+line alone still returns `npm-execution`.
+
 Current categories cover common dependency, environment, test, configuration,
 compile/link, and generic execution signatures. A classification is navigation
 evidence, not a root-cause proof: maintainers must review the underlying
