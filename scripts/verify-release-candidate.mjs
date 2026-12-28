@@ -1,9 +1,10 @@
 import fs from 'node:fs/promises';
 import { validateReleaseCandidate } from '../src/release-candidate.mjs';
 
+const manifest = JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const result = validateReleaseCandidate({
-  manifest: JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8')),
-  releaseNotes: await fs.readFile(new URL('../docs/RELEASE_NOTES_V0.1.0.md', import.meta.url), 'utf8'),
+  manifest,
+  releaseNotes: await fs.readFile(new URL(`../docs/RELEASE_NOTES_V${manifest.version}.md`, import.meta.url), 'utf8'),
   changelog: await fs.readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8'),
 });
 

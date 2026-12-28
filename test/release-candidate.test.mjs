@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
 import { validateReleaseCandidate } from '../src/release-candidate.mjs';
 
 const candidate = {
@@ -24,4 +25,16 @@ test('published release metadata requires a dated changelog section and no unpub
   assert.throws(() => validateReleaseCandidate({ ...published, changelog: candidate.changelog }), /dated 0.1.0 section/);
   assert.throws(() => validateReleaseCandidate({ ...published, releaseNotes: `${published.releaseNotes}\nNo tag or GitHub release has been created.` }), /must not keep/);
   assert.throws(() => validateReleaseCandidate({ ...published, changelog: '## [0.1.0] - 2026-12-21' }), /Unreleased/);
+});
+
+test('every place that shows a version agrees with package.json', async () => {
+  const read = file => fs.readFile(new URL(`../${file}`, import.meta.url), 'utf8');
+  const { version } = JSON.parse(await read('package.json'));
+  const lock = JSON.parse(await read('package-lock.json'));
+  assert.deepEqual([lock.version, lock.packages[''].version], [version, version]);
+  assert.match(await read('public/index.html'), new RegExp(`· v${version.replaceAll('.', '\\.')}<`));
+  const eyebrows = [...(await read('public/locales.js')).matchAll(/'hero\.eyebrow': '[^']*v(\d+\.\d+\.\d+)'/g)].map(match => match[1]);
+  assert.deepEqual(eyebrows, [version, version, version]);
+  assert.ok((await read('public/sw.js')).includes(`'pocketforge-relay-v${version}-i18n'`), 'service worker cache name must change with the version');
+  assert.ok((await read('src/http-app.mjs')).includes(`version:'${version}'`), 'health endpoint must report the version');
 });
