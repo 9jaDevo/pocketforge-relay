@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 - v0.1.1 candidate
+
+- Prepare the `0.1.1` patch: bump every displayed version and the service
+  worker cache name, and add [release notes](docs/RELEASE_NOTES_V0.1.1.md).
+- Read the release notes for the current package version in
+  `npm run verify:release` instead of a fixed file name.
+- Add a test that fails when any displayed version differs from
+  `package.json`.
+
 ## 2026-12-23 - One-line log timestamps
 
 - Size the console's time column to its content so 12-hour times such as
@@ -187,6 +196,10 @@ once releases are published.
 
 - Jobs that clone a tag no longer log Git's detached-HEAD advice.
 - Log timestamps no longer wrap onto two lines in 12-hour locales (#41).
+
+### Changed
+
+- The service worker cache name follows the release version.
 
 No Git tag or GitHub release is represented by this `Unreleased` section.
 
