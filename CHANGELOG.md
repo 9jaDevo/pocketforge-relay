@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 - One-line log timestamps
+
+- Size the console's time column to its content so 12-hour times such as
+  `10:34:01 PM` and `오후 10:34:01` stay on one line at phone width
+  (external PR #41 by @NeonKern3l, issue #38).
+- Record the project's first repeat external contributor.
+
 ## 2026-12-21 - Quieter clone logs and a CMake host check
 
 - Silence Git's detached-HEAD advice when a job clones a tag, which removed
@@ -179,6 +186,7 @@ once releases are published.
 ### Fixed
 
 - Jobs that clone a tag no longer log Git's detached-HEAD advice.
+- Log timestamps no longer wrap onto two lines in 12-hour locales (#41).
 
 No Git tag or GitHub release is represented by this `Unreleased` section.
 
