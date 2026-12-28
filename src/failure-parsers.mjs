@@ -5,6 +5,7 @@ const RULES = Object.freeze({
     [/\bnpm (?:ERR!|error\b)/i, 'execution', 'npm-execution', 'npm reported an execution failure.'],
   ],
   gradle: [
+    [/(?:not accepted the licen[cs]e agreements|licen[cs]es? (?:have|has) not been accepted)/i, 'environment', 'gradle-sdk-license', 'Android SDK licenses have not been accepted.'],
     [/(?:SDK location not found|ANDROID_HOME|ANDROID_SDK_ROOT)/i, 'environment', 'gradle-android-sdk', 'The Android SDK environment is unavailable or invalid.'],
     [/(?:Could not resolve all|Could not find .*:)/i, 'dependency', 'gradle-dependency', 'Gradle could not resolve a dependency.'],
     [/(?:Unsupported class file major version|invalid source release|requires Java \d+|Java version .* is not supported|Could not determine java version)/i, 'environment', 'gradle-jdk', 'The Java version does not match what this Gradle build requires.'],
