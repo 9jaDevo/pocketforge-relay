@@ -33,6 +33,7 @@ Before submitting an application, attach observed and dated evidence such as rel
 | 2026-12-21 | First GitHub release | `v0.1.0` was tagged on `5a9c635` after GitHub Actions passed for that commit, published as a GitHub release, and its source archives were re-downloaded and matched the tagged tree | [Release v0.1.0](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0), [`VERIFICATION.md`](VERIFICATION.md) |
 | 2026-12-23 | First repeat external contributor | The author of PR #32 fixed starter issue #38 in PR #41, the fourth merged external pull request. GitHub Actions, 186 local tests, and a 390 x 844 EN/KO/JA review passed; it merged as `3949195` | [PR #41](https://github.com/sheryloe/pocketforge-relay/pull/41), [Actions run 51201820279](https://github.com/sheryloe/pocketforge-relay/actions/runs/51201820279), [`VERIFICATION.md`](VERIFICATION.md) |
 | 2026-12-28 | Second GitHub release | `v0.1.1` was tagged on `73ec039` after GitHub Actions passed for that commit. The candidate relay cloned its own GitHub branch and passed 187 tests, and both published archives matched the tag | [Release v0.1.1](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1), [`VERIFICATION.md`](VERIFICATION.md) |
+| 2026-12-29 | Three external pull requests in one day | Two new contributors fixed starter issues #44, #45, and #46 in PRs #48, #49, and #50 within a day of the issues opening. Each passed GitHub Actions after review and workflow approval, and 191 tests passed on the combined tree | [PR #48](https://github.com/sheryloe/pocketforge-relay/pull/48), [PR #49](https://github.com/sheryloe/pocketforge-relay/pull/49), [PR #50](https://github.com/sheryloe/pocketforge-relay/pull/50), [`VERIFICATION.md`](VERIFICATION.md) |
 
 These entries show repository maintenance and local/browser verification. They
 do not establish downloads, active installations, sustained external
@@ -42,9 +43,10 @@ contribution, or physical-device operation.
 
 - `v0.1.0` and `v0.1.1` are the only GitHub releases; no download history or
   active opt-in relay count has been observed yet.
-- Three external contributors have merged four pull requests (PRs #25, #31,
-  #32, and #41), all on bounded starter issues. One of them has returned for
-  a second pull request. No downstream adapter has been observed yet.
+- Five external contributors have merged seven pull requests (PRs #25, #31,
+  #32, #41, #48, #49, and #50), all on bounded starter issues. One of them
+  returned after an earlier merge. No externally proposed feature or
+  downstream adapter has been observed yet.
 - A dependency-free pinned external Node.js syntax/FIFO pilot passed; its
   upstream dependency-based `npm test` remains `NOT RUN` because that revision
   has no lockfile.
