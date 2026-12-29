@@ -103,6 +103,26 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## External PRs #48, #49, and #50 on 2026-12-29
+
+The diffs were read before workflow approval. GitHub Actions then passed for
+each head commit, and the three were trial-merged locally on Windows. The
+merged `main` commit `49bf1625f25f1ec97542ae4e3220feb249ce9d25` has the same
+tree, and [Actions run 52456060862](https://github.com/sheryloe/pocketforge-relay/actions/runs/52456060862) passed for it.
+
+- `npm run check`, `npm run verify:release`, and 191 tests on the combined
+  tree: PASS
+- PR #48: PASS. A real `npm ci` run against a deliberately out-of-sync lockfile
+  exited with code 1, and its log was classified as `npm-lockfile`. Dependency,
+  missing-script, and test failures kept their earlier codes.
+- PR #49: PASS on sample log lines. The SDK location, JDK, and dependency
+  samples kept their earlier codes. A real Gradle license failure is
+  `NOT RUN`, because this host has no Android SDK.
+- PR #50 at 390 x 844: PASS. Messages started at the same x position for
+  9:59:59, 10:00:00, and 22:34:01 in English, Korean, and Japanese, in the
+  default monospace font, Consolas, and Courier New. Times stayed on one line
+  with no horizontal overflow.
+
 ## v0.1.1 publication on 2026-12-28
 
 - Tag target: `73ec039f08157f3d184aacba05f354a1078f891f` (PR #43 merge). Its

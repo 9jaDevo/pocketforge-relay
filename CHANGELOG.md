@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 - Lockfile and SDK license diagnostics
+
+- Report `npm-lockfile` when `npm ci` finds `package-lock.json` out of sync
+  with `package.json` (external PR #48 by @k48561276-a11y, issue #44).
+- Report `gradle-sdk-license` when Android SDK licenses have not been accepted
+  (external PR #49 by @qianeric-backup, issue #45).
+- Give all log rows the same time column width, so messages stay aligned when
+  the hour changes width (external PR #50 by @qianeric-backup, issue #46).
+
 ## 2026-12-28 - v0.1.1 published
 
 - Tag `v0.1.1` on `73ec039` and publish the [GitHub release](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1)
@@ -199,7 +208,14 @@ once releases are published.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- `npm-lockfile` diagnostic for out-of-sync lockfiles (#48).
+- `gradle-sdk-license` diagnostic for unaccepted Android SDK licenses (#49).
+
+### Fixed
+
+- Log messages stay aligned when the hour changes width (#50).
 
 No Git tag or GitHub release is represented by this `Unreleased` section.
 
