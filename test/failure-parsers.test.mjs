@@ -42,3 +42,19 @@ test('returns a fixed fallback without reflecting unknown log content', () => {
   const bounded = classifyBuildFailure('npm-test', [{ message: `npm ERR! code ERESOLVE${'x'.repeat(200_000)}` }]);
   assert.equal(bounded.code, 'npm-unknown');
 });
+
+test('classifies unaccepted Android SDK licenses before generic Gradle failures', () => {
+  const sample = '> Failed to install the following Android SDK packages as some licences have not been accepted.\n'
+    + '> You have not accepted the license agreements of the following SDK components:';
+  const expected = {
+    tool: 'gradle',
+    category: 'environment',
+    code: 'gradle-sdk-license',
+    summary: 'Android SDK licenses have not been accepted.',
+  };
+  assert.deepEqual(classifyBuildFailure('gradle-debug', [{ message: sample }]), expected);
+  assert.deepEqual(
+    classifyBuildFailure('gradle-debug', [{ message: `FAILURE: Build failed with an exception.\n${sample}` }]),
+    expected,
+  );
+});
