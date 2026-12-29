@@ -17,6 +17,23 @@ test('classifies npm, Gradle, and CMake failures into fixed public diagnostics',
   assert.equal(classifyBuildFailure('cmake-release', [{ message: 'fatal error: header.hpp: No such file' }]).code, 'cmake-compile');
 });
 
+for (const prefix of ['npm error', 'npm ERR!']) {
+  test(`classifies an out-of-sync npm ci lockfile with the ${prefix} prefix`, () => {
+    const logs = [
+      { message: `${prefix} code EUSAGE` },
+      { message: prefix + ' `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync.' },
+    ];
+    assert.deepEqual(classifyBuildFailure('npm-build', logs), {
+      tool: 'npm', category: 'configuration', code: 'npm-lockfile', summary: 'The npm lockfile is out of sync with package.json.',
+    });
+  });
+}
+
+test('keeps unrelated npm usage errors generic', () => {
+  const logs = [{ message: 'npm error code EUSAGE' }, { message: 'npm error Missing required argument' }];
+  assert.equal(classifyBuildFailure('npm-build', logs).code, 'npm-execution');
+});
+
 test('returns a fixed fallback without reflecting unknown log content', () => {
   const secret = 'private-path-C:\\customer\\source';
   const result = classifyBuildFailure('npm-test', [{ message: secret }]);
